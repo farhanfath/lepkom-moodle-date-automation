@@ -1,6 +1,7 @@
 import time
 from playwright.sync_api import sync_playwright
 import streamlit as st
+from const import add_days_str
 
 # Global variables untuk logging
 _log_messages = []
@@ -190,6 +191,8 @@ def run_playwright(username, password, materi_options, flat_materi, category_map
     global _log_messages
     _log_messages = []  # Reset log
     
+    next_d, next_m, next_y = add_days_str(day_close, month_close, year_close)
+    
     total_steps = len(materi_options) + 2  # login + navigation + materi
     current_step = 0
     
@@ -260,7 +263,7 @@ def run_playwright(username, password, materi_options, flat_materi, category_map
                     page,
                     day_open, month_open, year_open,
                     day_close, month_close, year_close,
-                    day_close + 1, month_close, year_close
+                    next_d, next_m, next_y
                 )
                 add_log("✅ Upload Activity selesai", status_container, log_container)
                 
@@ -280,7 +283,7 @@ def run_playwright(username, password, materi_options, flat_materi, category_map
                     page,
                     day_open, month_open, year_open,
                     day_close, month_close, year_close,
-                    day_close + 1, month_close, year_close
+                    next_d, next_m, next_y
                 )
                 add_log("✅ Upload Ujian selesai", status_container, log_container)
 
@@ -294,14 +297,14 @@ def run_playwright(username, password, materi_options, flat_materi, category_map
                     page,
                     day_open, month_open, year_open,
                     day_close, month_close, year_close,
-                    day_close + 1, month_close, year_close
+                    next_d, next_m, next_y
                 )
 
                 edit_upload_file_laporan_proyek(
                     page,
                     day_open, month_open, year_open,
                     day_close, month_close, year_close,
-                    day_close + 1, month_close, year_close
+                    next_d, next_m, next_y
                 )
 
                 add_log("✅ Upload Proyek (Laporan + File) selesai", status_container, log_container)

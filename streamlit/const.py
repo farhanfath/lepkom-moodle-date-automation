@@ -1,3 +1,5 @@
+from datetime import date, timedelta
+
 # === Constants ===
 # COMMON
 KAMPUS_J5 = "36"
@@ -110,3 +112,15 @@ YEAR = [
     "2029",
     "2030"
 ]
+
+MONTH_TO_NUM = {name: i+1 for i, name in enumerate(MONTH)}
+NUM_TO_MONTH = {i+1: name for i, name in enumerate(MONTH)}
+
+def add_days_str(d, m, y, delta=1):
+    """
+    d, m, y: string dari dropdown (contoh: "31", "January", "2025")
+    return: string juga, siap dipakai ke select_option
+    """
+    base = date(int(y), MONTH_TO_NUM[m], int(d))
+    new = base + timedelta(days=delta)
+    return str(new.day), NUM_TO_MONTH[new.month], str(new.year)
